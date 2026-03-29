@@ -1,0 +1,186 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none; /* منع تحديد النصوص أثناء اللعب */
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(145deg, #1a472a 0%, #0e2a1a 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Segoe UI", "Tahoma", "Arial", system-ui, "Cairo", sans-serif;
+  padding: 20px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* حاوية البطاقة الرئيسية */
+.card {
+  background: rgba(255, 248, 225, 0.95);
+  backdrop-filter: blur(2px);
+  max-width: 650px;
+  width: 100%;
+  border-radius: 68px;
+  box-shadow:
+    0 35px 68px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  padding: 2rem 1.8rem 2.5rem;
+  text-align: center;
+  transition: all 0.2s ease;
+  border: 1px solid rgba(255, 215, 150, 0.7);
+}
+
+/* تزيينات علوية */
+.greeting-icon {
+  font-size: 4rem;
+  margin-bottom: 0.5rem;
+  filter: drop-shadow(2px 4px 12px rgba(0, 0, 0, 0.2));
+}
+
+h1 {
+  font-size: 2rem;
+  color: #b64516;
+  margin-bottom: 0.75rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  text-shadow: 2px 2px 0 #ffd966;
+}
+
+.question {
+  background: #fff3e0;
+  padding: 1.2rem;
+  border-radius: 48px;
+  margin: 1.5rem 0;
+  box-shadow:
+    inset 0 1px 4px rgba(0, 0, 0, 0.05),
+    0 8px 18px rgba(0, 0, 0, 0.1);
+  border-right: 8px solid #ff914d;
+}
+
+.question p {
+  font-size: 1.65rem;
+  font-weight: bold;
+  color: #2c3e2f;
+  line-height: 1.4;
+}
+
+.buttons-area {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  margin: 2rem 0 1.2rem;
+  position: relative;
+  min-height: 120px;
+}
+
+/* النمط المشترك للأزرار */
+.btn {
+  border: none;
+  padding: 14px 28px;
+  font-size: 1.4rem;
+  font-weight: bold;
+  border-radius: 60px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+  font-family: inherit;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.2);
+  min-width: 170px;
+  letter-spacing: 1px;
+}
+
+.btn-fixed {
+  background-color: #2b7a3e;
+  color: white;
+  border-bottom: 3px solid #1c542c;
+  transform: translateY(-2px);
+}
+
+.btn-fixed:hover {
+  background-color: #1f9a4a;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.2);
+}
+
+.btn-fixed:active {
+  transform: translateY(2px);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.2);
+}
+
+/* الزر المتحرك - سيتم تطبيق تحريك مطلق */
+.btn-moving {
+  background-color: #c7452b;
+  color: white;
+  border-bottom: 3px solid #912e1a;
+  position: relative;
+  transition:
+    left 0.12s ease-out,
+    top 0.12s ease-out,
+    background 0.1s;
+  z-index: 10;
+}
+
+.btn-moving:hover {
+  background-color: #e05a3c;
+}
+
+/* مؤشر الصفحات */
+.page-indicator {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  background-color: #c0b28a;
+  border-radius: 50%;
+  display: inline-block;
+  transition: all 0.2s;
+}
+
+.dot.active {
+  background-color: #d96c2b;
+  width: 28px;
+  border-radius: 20px;
+  box-shadow: 0 0 6px #ffa559;
+}
+
+.message-area {
+  font-size: 1rem;
+  color: #855c34;
+  margin-top: 20px;
+  background: #f7efdc;
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 40px;
+  font-weight: 500;
+}
+
+footer {
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  color: #ac8e64;
+}
+
+@media (max-width: 550px) {
+  .card {
+    padding: 1.5rem;
+  }
+  .btn {
+    padding: 10px 20px;
+    font-size: 1.2rem;
+    min-width: 140px;
+  }
+  .question p {
+    font-size: 1.3rem;
+  }
+  .buttons-area {
+    gap: 1rem;
+  }
+}
